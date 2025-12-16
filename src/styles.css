@@ -1,0 +1,354 @@
+/* ========================================
+   DayCraft Portal - Sneat Theme
+   ======================================== */
+
+:root {
+    --bs-primary: #00ff00;
+    --bs-body-bg: #232333;
+    --bs-card-bg: #2b2c40;
+    --bs-text-color: #a3a4cc;
+    --bs-heading-color: #dbdbeb;
+    --bs-border-color: #444564;
+    --bs-font-sans-serif: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--bs-font-sans-serif);
+    margin: 0;
+    padding: 0;
+    background: var(--bs-body-bg);
+    color: var(--bs-text-color);
+    font-size: 0.9375rem;
+    line-height: 1.53;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--bs-heading-color);
+    font-weight: 600;
+    margin-top: 0;
+}
+
+/* ========================================
+   App Layout
+   ======================================== */
+
+.app {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 1.625rem;
+    min-height: 100vh;
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background: var(--bs-card-bg);
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.2);
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: 1.375rem;
+    color: var(--bs-heading-color);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* ========================================
+   Auth Card (Login/Register)
+   ======================================== */
+
+.auth-card {
+    max-width: 400px;
+    margin: 2rem auto;
+    padding: 2.5rem;
+    background: var(--bs-card-bg);
+    border-radius: 0.5rem;
+    box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.2);
+}
+
+.auth-card h2 {
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.auth-card p {
+    text-align: center;
+    margin-top: 1.5rem;
+    color: var(--bs-text-color);
+}
+
+.error {
+    color: #ff3e1d;
+    text-align: center;
+    font-size: 0.875rem;
+}
+
+/* ========================================
+   Dashboard
+   ======================================== */
+
+.dashboard {
+    padding: 0;
+}
+
+.greeting {
+    margin-bottom: 1.5rem;
+}
+
+.greeting h2 {
+    margin-bottom: 0.25rem;
+    font-size: 1.5rem;
+}
+
+.greeting p {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.card {
+    background: var(--bs-card-bg);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease-in-out;
+    border: none;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    margin-bottom: 1rem;
+    font-size: 1.125rem;
+    color: var(--bs-heading-color);
+}
+
+.profile-section {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: var(--bs-card-bg);
+    border-radius: 0.5rem;
+    box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.2);
+}
+
+/* ========================================
+   Form Elements
+   ======================================== */
+
+input,
+textarea {
+    width: 100%;
+    padding: 0.4375rem 0.875rem;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.53;
+    color: var(--bs-heading-color);
+    background-color: #32344c;
+    /* Slightly lighter than card */
+    background-clip: padding-box;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.375rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    font-family: inherit;
+    margin-bottom: 0.5rem;
+}
+
+input:focus,
+textarea:focus {
+    color: var(--bs-heading-color);
+    background-color: #32344c;
+    border-color: var(--bs-primary);
+    outline: 0;
+    box-shadow: 0 0 0 0.25rem rgba(0, 255, 0, 0.25);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #676985;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+button {
+    display: inline-block;
+    font-weight: 500;
+    line-height: 1.53;
+    color: #fff;
+    /* Button text is usually white on primary */
+    text-align: center;
+    vertical-align: middle;
+    cursor: pointer;
+    user-select: none;
+    background-color: var(--bs-primary);
+    border: 1px solid var(--bs-primary);
+    padding: 0.4375rem 1.25rem;
+    font-size: 0.9375rem;
+    border-radius: 0.375rem;
+    transition: all 0.2s ease-in-out;
+    font-family: inherit;
+    box-shadow: 0 0.125rem 0.25rem 0 rgba(0, 255, 0, 0.4);
+}
+
+/* Handle specific button text color if primary is bright green */
+button {
+    color: #232333;
+    /* Dark text on bright green button */
+}
+
+button:hover {
+    background-color: #00cc00;
+    border-color: #00cc00;
+    transform: translateY(-1px);
+    box-shadow: 0 0.25rem 1rem rgba(0, 255, 0, 0.4);
+}
+
+button:active {
+    background-color: #00b300;
+    border-color: #00b300;
+    transform: translateY(0);
+}
+
+/* ========================================
+   Tasks List
+   ======================================== */
+
+.task-input {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.task-input input {
+    flex: 1;
+    margin: 0;
+}
+
+.task-input button {
+    white-space: nowrap;
+}
+
+.tasks-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tasks-list li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--bs-border-color);
+}
+
+.tasks-list li:last-child {
+    border-bottom: none;
+}
+
+.tasks-list li.done span {
+    text-decoration: line-through;
+    color: var(--bs-text-color);
+}
+
+.tasks-list li input[type="checkbox"] {
+    width: 1.1em;
+    height: 1.1em;
+    margin-top: 0.25em;
+    vertical-align: top;
+    background-color: #32344c;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    border: 1px solid var(--bs-border-color);
+    appearance: none;
+    print-color-adjust: exact;
+    border-radius: 0.25em;
+    margin-bottom: 0;
+}
+
+.tasks-list li input[type="checkbox"]:checked {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23232333' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10l3 3l6-6'/%3e%3c/svg%3e");
+}
+
+.tasks-list li span {
+    flex: 1;
+}
+
+.tasks-list li button {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+    background-color: transparent;
+    border-color: transparent;
+    color: #ff3e1d;
+    box-shadow: none;
+}
+
+.tasks-list li button:hover {
+    background-color: rgba(255, 62, 29, 0.1);
+    border-color: transparent;
+    color: #ff3e1d;
+    box-shadow: none;
+    transform: none;
+}
+
+/* ========================================
+   Scrollbar
+   ======================================== */
+
+::-webkit-scrollbar {
+    width: 0.5rem;
+    height: 0.5rem;
+}
+
+::-webkit-scrollbar-track {
+    background: #232333;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #444564;
+    border-radius: 0.25rem;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #696cff;
+    /* Or primary */
+}

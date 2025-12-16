@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Tasks{% endblock %}
+
+{% block content %}
+<div class="row tm-content-row">
+    <div class="col-12 tm-block-col">
+        <div class="tm-bg-primary-dark tm-block tm-block-h-auto">
+            <h2 class="tm-block-title">Daily Tasks</h2>
+            <form action="{{ url_for('tasks') }}" method="POST" class="mb-4">
+                <div class="input-group">
+                    <input type="text" name="task_text" class="form-control" placeholder="New Task..." required>
+                    <button class="btn btn-success" type="submit" name="add_task">Add Task</button>
+                </div>
+            </form>
+
+            <table class="table table-dark table-hover tm-table-small tm-product-table">
+                <thead>
+                    <tr>
+                        <th scope="col">STATUS</th>
+                        <th scope="col">TASK</th>
+                        <th scope="col">TIME</th>
+                        <th scope="col">&nbsp;</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for task in user['tasks'] %}
+                    <tr>
+                        <td>
+                            <form action="{{ url_for('tasks') }}" method="POST" style="display:inline;">
+                                <input type="hidden" name="task_id" value="{{ task['id'] }}">
+                                <button type="submit" name="toggle_task"
+                                    class="btn btn-sm btn-{{ 'success' if task['completed'] else 'secondary' }}">
+                                    <i class="fas fa-{{ 'check' if task['completed'] else 'clock' }}"></i>
+                                </button>
+                            </form>
+                        </td>
+                        <td
+                            class="tm-product-name {% if task['completed'] %}text-muted text-decoration-line-through{% endif %}">
+                            {{ task['text'] }}</td>
+                        <td>{{ task['timestamp'].strftime('%H:%M') }}</td>
+                        <td>
+                            <form action="{{ url_for('tasks') }}" method="POST" style="display:inline;">
+                                <input type="hidden" name="task_id" value="{{ task['id'] }}">
+                                <button type="submit" name="delete_task" class="tm-product-delete-link">
+                                    <i class="far fa-trash-alt tm-product-delete-icon"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">No tasks yet. Add one above!</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

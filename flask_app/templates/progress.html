@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+<script src="static/js/auth_guard.js"></script>
+
+{% block title %}DayCraft - Progress{% endblock %}
+
+{% block content %}
+<div class="row tm-content-row">
+    <div class="col-12 tm-block-col">
+        <div class="tm-bg-primary-dark tm-block tm-block-h-auto">
+            <h2 class="tm-block-title">Daily Analysis</h2>
+
+            <div class="row mt-4">
+                <!-- Day Status -->
+                <div class="col-md-6 text-center">
+                    <h3 class="text-white">Day Status</h3>
+                    <h1 class="text-{{ status_color }} display-1 fw-bold">{{ day_status }}</h1>
+                    <p class="text-muted mt-3">based on your task completion rate</p>
+                </div>
+
+                <!-- Metrics -->
+                <div class="col-md-6">
+                    <div class="mb-4">
+                        <label class="text-white mb-2">Completion Rate</label>
+                        <div class="progress" style="height: 25px;">
+                            <div class="progress-bar bg-{{ status_color }}" role="progressbar"
+                                style="width: {{ task_percentage }}%" aria-valuenow="{{ task_percentage }}"
+                                aria-valuemin="0" aria-valuemax="100">
+                                {{ task_percentage }}%
+                            </div>
+                        </div>
+                    </div>
+
+                    <ul class="list-group list-group-flush bg-transparent">
+                        <li class="list-group-item bg-transparent text-white border-bottom border-light">
+                            <i class="fas fa-check-square me-3 text-success"></i> Tasks Completed
+                            <span class="float-end fw-bold">{{ task_percentage }}%</span>
+                        </li>
+                        <li class="list-group-item bg-transparent text-white border-bottom border-light">
+                            <i class="fas fa-edit me-3 text-info"></i> Notes Recorded
+                            <span class="float-end fw-bold">{{ notes_count }}</span>
+                        </li>
+                        <li class="list-group-item bg-transparent text-white border-0">
+                            <i class="fas fa-bullseye me-3 text-warning"></i> Focus Priorities
+                            <span class="float-end fw-bold">{{ priorities_count }} / 3</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

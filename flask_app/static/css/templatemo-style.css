@@ -1,0 +1,200 @@
+/* Custom Graph Page Theme (Mimics TemplateMo 602) */
+
+body {
+    background-color: #333333;
+    /* Dark background */
+    color: #fff;
+    font-family: 'Open Sans', Helvetica, Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #394f62;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #6D8EAD;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #5a7b9a;
+}
+
+/* Sidebar */
+.tm-sidebar {
+    background-color: #3e4e5e;
+    min-height: 100vh;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    border-right: 1px solid #2c3e50;
+    z-index: 1000;
+    /* Ensure it's on top */
+    display: block !important;
+    /* Force visibility even if 'collapse' class is present */
+}
+
+.nav-link {
+    color: #fff;
+    padding: 15px 20px;
+    font-size: 1.1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background-color: #4e657a;
+    color: #1abc9c;
+    /* Neon Green/Teal accent */
+    padding-left: 25px;
+    border-left: 5px solid #1abc9c;
+}
+
+.nav-link i {
+    width: 30px;
+    text-align: center;
+}
+
+/* Content */
+.tm-content {
+    background-color: #4e657a;
+    /* Main content bg - Dark Blue/Grey */
+    min-height: 100vh;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+.tm-content-row {
+    margin-bottom: 30px;
+}
+
+/* Blocks / Cards */
+.tm-block-col {
+    margin-bottom: 30px;
+}
+
+.tm-block {
+    padding: 30px;
+    height: 100%;
+    border-radius: 5px;
+    color: #fff;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s;
+}
+
+.tm-block:hover {
+    transform: translateY(-5px);
+}
+
+.tm-bg-primary-dark {
+    background-color: #435c70;
+    /* Block Color */
+}
+
+.tm-block-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    color: #fff;
+    border-bottom: 2px solid #1abc9c;
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+/* Table */
+.tm-table-small {
+    font-size: 0.95rem;
+}
+
+.table-dark {
+    --bs-table-bg: transparent;
+    color: #fff;
+}
+
+.table-hover>tbody>tr:hover>* {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.075);
+}
+
+/* Forms */
+.form-control {
+    background-color: #54657d;
+    border: none;
+    color: #fff;
+    border-radius: 0;
+    padding: 12px 15px;
+}
+
+.form-control:focus {
+    background-color: #60768e;
+    color: #fff;
+    box-shadow: none;
+    border-color: #1abc9c;
+}
+
+.form-control::placeholder {
+    color: #aebcb9;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: #1abc9c;
+    border-color: #1abc9c;
+    border-radius: 0;
+    padding: 10px 25px;
+    color: #fff;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary:hover {
+    background-color: #16a085;
+    border-color: #16a085;
+}
+
+.btn-success {
+    background-color: #1abc9c;
+    border-color: #1abc9c;
+}
+
+/* Notifications / Notes */
+.tm-notification-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tm-notification-item:last-child {
+    border-bottom: none;
+}
+
+.tm-gray-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #5a7b9a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.tm-notification-icon {
+    color: #fff;
+    font-size: 1.2rem;
+}
+
+.tm-small {
+    font-size: 0.8rem;
+    color: #ccc;
+}

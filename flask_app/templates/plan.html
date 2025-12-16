@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Plan Day{% endblock %}
+
+{% block content %}
+<div class="row tm-content-row">
+    <div class="col-sm-12 col-md-12 col-lg-6 col-xl-6 tm-block-col">
+        <div class="tm-bg-primary-dark tm-block">
+            <h2 class="tm-block-title">Top 3 Priorities</h2>
+            <form action="{{ url_for('plan') }}" method="POST">
+                <div class="mb-3">
+                    <label class="text-white">Priority 1</label>
+                    <input type="text" name="priority1" class="form-control"
+                        value="{{ user['priorities'][0] if user['priorities']|length > 0 else '' }}">
+                </div>
+                <div class="mb-3">
+                    <label class="text-white">Priority 2</label>
+                    <input type="text" name="priority2" class="form-control"
+                        value="{{ user['priorities'][1] if user['priorities']|length > 1 else '' }}">
+                </div>
+                <div class="mb-3">
+                    <label class="text-white">Priority 3</label>
+                    <input type="text" name="priority3" class="form-control"
+                        value="{{ user['priorities'][2] if user['priorities']|length > 2 else '' }}">
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Update Plan</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-sm-12 col-md-12 col-lg-6 col-xl-6 tm-block-col">
+        <div class="tm-bg-primary-dark tm-block">
+            <h2 class="tm-block-title">Focus Mode</h2>
+            <p class="text-white">Stay focused on your top priorities. Eliminate distractions.</p>
+            <div class="text-center mt-5">
+                <i class="fas fa-bullseye fa-5x text-success"></i>
+                <h3 class="mt-3 text-white">Target Acquired</h3>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
