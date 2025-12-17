@@ -3,24 +3,37 @@
 {% block title %}Profile{% endblock %}
 
 {% block content %}
-<div class="row tm-content-row justify-content-center">
-    <div class="col-12 tm-block-col">
-        <div class="tm-bg-primary-dark tm-block tm-block-settings">
-            <h2 class="tm-block-title">Account Settings</h2>
-            <form class="tm-signup-form row">
-                <div class="form-group col-lg-6">
-                    <label for="name" class="tm-hide-sm">&nbsp;</label>
-                    <input id="name" name="name" type="text" class="form-control validate" value="{{ user['name'] }}"
-                        readonly>
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="service-item">
+            <div class="section-heading">
+                <h4>My <em>Profile</em></h4>
+                <img src="{{ url_for('static', filename='images/heading-line-dec.png') }}" alt=""
+                    style="max-width: 50px; background: #4b8ef1; height: 2px;">
+            </div>
+
+            <div class="text-center mb-4">
+                <div
+                    style="width: 100px; height: 100px; background: #eee; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #aaa;">
+                    <i class="fas fa-user fa-3x"></i>
                 </div>
-                <div class="form-group col-lg-6">
-                    <label for="email" class="tm-hide-sm">&nbsp;</label>
-                    <input id="email" name="email" type="email" class="form-control validate"
-                        value="{{ session['user_email'] }}" readonly>
+            </div>
+
+            <form>
+                <div class="mb-3 text-left">
+                    <label style="font-weight: bold;">Full Name</label>
+                    <input type="text" class="form-control" value="{{ user.name }}" readonly
+                        style="border-radius: 20px; background-color: #f9f9f9;">
                 </div>
-                <div class="col-12 mt-4">
-                    <p class="text-white">Joined: {{ user['joined_at'].strftime('%Y-%m-%d') }}</p>
-                    <p class="text-white">Total Tasks Created: {{ user['tasks']|length }}</p>
+                <div class="mb-3 text-left">
+                    <label style="font-weight: bold;">Email Address</label>
+                    <input type="email" class="form-control" value="{{ session['user_email'] }}" readonly
+                        style="border-radius: 20px; background-color: #f9f9f9;">
+                </div>
+                <div class="mb-3 text-left">
+                    <label style="font-weight: bold;">Member Since</label>
+                    <input type="text" class="form-control" value="{{ user.joined_at.strftime('%Y-%m-%d') }}" readonly
+                        style="border-radius: 20px; background-color: #f9f9f9;">
                 </div>
             </form>
         </div>

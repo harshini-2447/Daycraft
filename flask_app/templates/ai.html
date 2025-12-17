@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}AI Coach{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="service-item">
+            <div class="section-heading">
+                <h4>AI Productivity <em>Coach</em></h4>
+                <img src="{{ url_for('static', filename='images/heading-line-dec.png') }}" alt=""
+                    style="max-width: 50px; background: #4b8ef1; height: 2px;">
+            </div>
+
+            <!-- Chat Window -->
+            <div class="chat-window mb-4"
+                style="height: 400px; overflow-y: auto; background: #f9f9f9; padding: 20px; border-radius: 10px; border: 1px solid #eee;">
+                {% if user.ai_chats %}
+                {% for chat in user.ai_chats %}
+                <div
+                    class="d-flex {{ 'justify-content-end' if chat.sender == 'user' else 'justify-content-start' }} mb-3">
+                    <div style="max-width: 80%; padding: 15px; border-radius: 15px; 
+                                        background-color: {{ '#4b8ef1' if chat.sender == 'user' else '#fff' }}; 
+                                        color: {{ '#fff' if chat.sender == 'user' else '#2a2a2a' }};
+                                        box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                        <small class="d-block mb-1" style="opacity: 0.7;">
+                            {{ 'You' if chat.sender == 'user' else 'AI Coach' }}
+                        </small>
+                        {{ chat.text }}
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="text-center mt-5 pt-5">
+                    <i class="fas fa-robot fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">Hello {{ user.name }}!<br>I'm ready to help you plan and optimize your day.
+                    </p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Input Area -->
+            <form action="{{ url_for('ai_coach') }}" method="post">
+                <div class="input-group">
+                    <input type="text" name="message" class="form-control" placeholder="Ask for advice..."
+                        style="border-radius: 20px 0 0 20px; padding: 12px 20px; border: 1px solid #eee;" required
+                        autofocus>
+                    <div class="gradient-button" style="margin: 0;">
+                        <button type="submit" style="background: none; border: none; padding: 0;">
+                            <a href="#" style="border-radius: 0 20px 20px 0;">Send</a>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    window.onload = function () {
+        var objDiv = document.querySelector(".chat-window");
+        if (objDiv) {
+            objDiv.scrollTop = objDiv.scrollHeight;
+        }
+    }
+</script>
+{% endblock %}

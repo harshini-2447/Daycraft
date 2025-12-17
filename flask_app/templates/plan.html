@@ -3,39 +3,57 @@
 {% block title %}Plan Day{% endblock %}
 
 {% block content %}
-<div class="row tm-content-row">
-    <div class="col-sm-12 col-md-12 col-lg-6 col-xl-6 tm-block-col">
-        <div class="tm-bg-primary-dark tm-block">
-            <h2 class="tm-block-title">Top 3 Priorities</h2>
-            <form action="{{ url_for('plan') }}" method="POST">
-                <div class="mb-3">
-                    <label class="text-white">Priority 1</label>
-                    <input type="text" name="priority1" class="form-control"
-                        value="{{ user['priorities'][0] if user['priorities']|length > 0 else '' }}">
-                </div>
-                <div class="mb-3">
-                    <label class="text-white">Priority 2</label>
-                    <input type="text" name="priority2" class="form-control"
-                        value="{{ user['priorities'][1] if user['priorities']|length > 1 else '' }}">
-                </div>
-                <div class="mb-3">
-                    <label class="text-white">Priority 3</label>
-                    <input type="text" name="priority3" class="form-control"
-                        value="{{ user['priorities'][2] if user['priorities']|length > 2 else '' }}">
-                </div>
-                <button type="submit" class="btn btn-primary w-100">Update Plan</button>
-            </form>
-        </div>
-    </div>
-
-    <div class="col-sm-12 col-md-12 col-lg-6 col-xl-6 tm-block-col">
-        <div class="tm-bg-primary-dark tm-block">
-            <h2 class="tm-block-title">Focus Mode</h2>
-            <p class="text-white">Stay focused on your top priorities. Eliminate distractions.</p>
-            <div class="text-center mt-5">
-                <i class="fas fa-bullseye fa-5x text-success"></i>
-                <h3 class="mt-3 text-white">Target Acquired</h3>
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="service-item">
+            <div class="section-heading">
+                <h4>Plan Your <em>Day</em></h4>
+                <img src="{{ url_for('static', filename='images/heading-line-dec.png') }}" alt=""
+                    style="max-width: 50px; background: #4b8ef1; height: 2px;">
             </div>
+
+            <form action="{{ url_for('plan') }}" method="post">
+                <div class="row">
+                    <div class="col-12 mb-3">
+                        <label style="font-weight: bold; color: #2a2a2a;">Top Priorities</label>
+                    </div>
+                    <div class="col-lg-12 mb-3">
+                        <input name="priority1" type="text" class="form-control" placeholder="1. Top Priority"
+                            value="{{ user.priorities[0] if user.priorities|length > 0 else '' }}"
+                            style="border-radius: 20px; padding: 10px 20px;">
+                    </div>
+                    <div class="col-lg-12 mb-3">
+                        <input name="priority2" type="text" class="form-control" placeholder="2. Priority"
+                            value="{{ user.priorities[1] if user.priorities|length > 1 else '' }}"
+                            style="border-radius: 20px; padding: 10px 20px;">
+                    </div>
+                    <div class="col-lg-12 mb-3">
+                        <input name="priority3" type="text" class="form-control" placeholder="3. Priority"
+                            value="{{ user.priorities[2] if user.priorities|length > 2 else '' }}"
+                            style="border-radius: 20px; padding: 10px 20px;">
+                    </div>
+
+                    <div class="col-12 mb-3 mt-4">
+                        <label style="font-weight: bold; color: #2a2a2a;">Focus Notes</label>
+                        <textarea name="focus_notes" class="form-control" rows="3"
+                            placeholder="What is your main focus goal?"
+                            style="border-radius: 20px; padding: 20px;">{{ user.focus_notes }}</textarea>
+                    </div>
+
+                    <div class="col-12 mb-3">
+                        <label style="font-weight: bold; color: #2a2a2a;">Reminders</label>
+                        <textarea name="reminders" class="form-control" rows="3" placeholder="Don't forget to..."
+                            style="border-radius: 20px; padding: 20px;">{{ user.reminders|join('\n') }}</textarea>
+                    </div>
+
+                    <div class="col-12 mt-4">
+                        <div class="gradient-button">
+                            <button type="submit" style="background: none; border: none; padding: 0;"><a href="#">Update
+                                    Plan</a></button>
+                        </div>
+                    </div>
+                </div>
+            </form>
         </div>
     </div>
 </div>
